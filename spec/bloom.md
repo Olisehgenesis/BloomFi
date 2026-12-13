@@ -31,7 +31,10 @@ who has paid the current round. The extra is preserved. It is paid to member
 
 **Deposit.** A member who has not posted collateral signs and adds exactly
 `collateral`. When the last member posts, the circle becomes `Active` and
-`round_end` is the transaction's validity upper bound plus `round_length`.
+`round_end` is at least the transaction's validity upper bound plus
+`round_length`, and at most ten minutes later than that. The extra room
+exists because a wallet names a POSIX `until`, and the script sees the slot
+bound at or before it.
 The validity interval must be finite, inclusive at the start, and at most 10
 minutes wide.
 

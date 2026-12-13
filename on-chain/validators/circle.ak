@@ -245,7 +245,8 @@ fn deposit(
   expect authorized(tx, member)
   let posted = with_bit(datum.collateral_posted, index)
   let n = list.length(datum.members)
-  let (lo, hi) = if posted == full_mask(n) {
+  let opens = posted == full_mask(n)
+  let (_lo, hi) = if opens {
     bounds(tx)
   } else {
     (0, 0)
@@ -253,24 +254,29 @@ fn deposit(
   let next = CircleDatum {
     ..datum,
     collateral_posted: posted,
-    status: if posted == full_mask(n) {
+    status: if opens {
       Active
     } else {
       Funding
     },
-    round_end: if posted == full_mask(n) {
+    round_end: if opens {
       hi + datum.round_length
     } else {
       0
     },
   }
-  expect
-    if posted == full_mask(n) {
-      lo == lo
-    } else {
-      True
-    }
-  continuing(tx, own, next, obligations(next) + extra, nft_policy, nft_name)
+  // The opening transaction's upper bound is a slot boundary at or before the
+  // time the builder asked for, so the stored deadline may sit up to one
+  // validity window later than `hi + round_length`.
+  continuing(
+    tx,
+    own,
+    next,
+    obligations(next) + extra,
+    nft_policy,
+    nft_name,
+    opens,
+  )
 }
 
 fn contribute(
@@ -289,7 +295,15 @@ fn contribute(
   let member = member_of(datum, index)
   expect authorized(tx, member)
   let next = CircleDatum { ..datum, paid: with_bit(datum.paid, index) }
-  continuing(tx, own, next, obligations(next) + extra, nft_policy, nft_name)
+  continuing(
+    tx,
+    own,
+    next,
+    obligations(next) + extra,
+    nft_policy,
+    nft_name,
+    False,
+  )
 }
 
 fn payout(
@@ -335,7 +349,15 @@ fn payout(
       round_end: hi + datum.round_length,
     }
     expect same_terms(datum, next)
-    continuing(tx, own, next, obligations(next) + extra, nft_policy, nft_name)
+    continuing(
+      tx,
+      own,
+      next,
+      obligations(next) + extra,
+      nft_policy,
+      nft_name,
+      True,
+    )
   }
 }
 
@@ -384,13 +406,20 @@ fn continuing(
   lovelace: Int,
   nft_policy: PolicyId,
   nft_name: ByteArray,
+  flexible_deadline: Bool,
 ) -> Bool {
   let output = expect_single_holder(tx.outputs, nft_policy, nft_name)
   expect output.address == own.address
   expect output.reference_script == None
   expect InlineDatum(raw) = output.datum
   expect decoded: CircleDatum = raw
-  expect decoded == next
+  let deadline_ok = if flexible_deadline {
+    decoded.round_end >= next.round_end && decoded.round_end <= next.round_end + max_validity_width
+  } else {
+    decoded.round_end == next.round_end
+  }
+  let normalized = CircleDatum { ..decoded, round_end: next.round_end }
+  expect normalized == next && deadline_ok
   holds_nft(output.value, nft_policy, nft_name, lovelace)
 }
 

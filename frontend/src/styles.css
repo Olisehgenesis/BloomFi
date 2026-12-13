@@ -1,0 +1,104 @@
+:root {
+  color: #1c1915;
+  background: #f3eee4;
+  font-family: "Outfit", sans-serif;
+  line-height: 1.5;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --paper: #fffaf3;
+  --leaf: #1d6b45;
+  --leaf-deep: #144832;
+  --clay: #c4653a;
+  --gold: #e7b15a;
+  --line: #e4d9c8;
+  --danger: #8d2f2f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 8px;
+}
+.brand { display: flex; gap: 10px; align-items: center; font-family: Fraunces, serif; font-size: 22px; }
+.mark {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: conic-gradient(from 40deg, var(--leaf), var(--gold), var(--clay), var(--leaf));
+  animation: spin 18s linear infinite;
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.hero { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 36px; padding: 28px 0 10px; align-items: center; }
+.kicker { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12px; color: var(--leaf); font-weight: 600; margin: 0 0 8px; }
+h1 { font-family: Fraunces, serif; font-weight: 500; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; margin: 0 0 14px; }
+.lede { font-size: 18px; color: var(--muted); max-width: 46ch; }
+.hero-card {
+  background: var(--ink);
+  color: #f6f1e8;
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 50px rgba(28, 25, 21, 0.12);
+}
+.hero-card .row { border-bottom-color: #3a342c; }
+.hero-card .row span { color: #cfc6b8; }
+.hero-card .row strong { color: #f6f1e8; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row span { color: var(--muted); }
+.row strong { font-weight: 600; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 18px 0 8px; }
+.step { background: transparent; }
+.step h2 { font-family: Fraunces, serif; font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+.step p { margin: 0; color: var(--muted); }
+
+.app {
+  margin: 22px 0 48px;
+  background: var(--ink);
+  color: #f6f1e8;
+  border-radius: 28px;
+  padding: 22px;
+}
+.app h2 { font-family: Fraunces, serif; font-weight: 500; margin: 0 0 6px; }
+.sub { color: #cfc6b8; margin: 0 0 16px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button.primary, button.ghost, button.danger {
+  border-radius: 999px; border: 0; padding: 10px 16px;
+}
+button.primary { background: var(--gold); color: var(--ink); font-weight: 600; }
+button.ghost { background: transparent; color: inherit; border: 1px solid #4a453d; }
+button.danger { background: transparent; color: #f0c2b4; border: 1px solid #6a4036; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.wallets { display: flex; gap: 8px; flex-wrap: wrap; }
+.wallets button { display: flex; gap: 8px; align-items: center; }
+.wallets img { width: 18px; height: 18px; border-radius: 4px; }
+
+.grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 16px; margin-top: 16px; }
+.panel { background: #26221d; border-radius: 18px; padding: 16px; }
+label { display: block; font-size: 13px; color: #cfc6b8; margin: 10px 0 4px; }
+input {
+  width: 100%; border-radius: 12px; border: 1px solid #4a453d; background: #1c1915; color: inherit; padding: 10px 12px;
+}
+.notice, .error, .empty {
+  border-radius: 14px; padding: 12px 14px; margin: 8px 0;
+}
+.notice { background: #1e3328; color: #d7efe3; }
+.error { background: #3a2222; color: #f3d0d0; }
+.empty { background: #2a261f; color: #cfc6b8; }
+.circle { border-top: 1px solid #3a342c; padding: 12px 0; }
+.circle h3 { margin: 0 0 4px; font-size: 16px; }
+.meta { color: #cfc6b8; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+code { font-size: 12px; word-break: break-all; }
+footer { color: var(--muted); padding: 0 0 40px; font-size: 14px; }
+
+@media (max-width: 800px) {
+  .hero, .steps, .grid { grid-template-columns: 1fr; }
+}

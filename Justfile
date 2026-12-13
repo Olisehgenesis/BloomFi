@@ -43,6 +43,11 @@ build: build-on-chain build-off-chain
 test: build-on-chain test-on-chain test-off-chain test-integration
     @echo '{{BOLD + BLACK + BG_GREEN}}  ✓  All tests passed  {{NORMAL}}'
 
+# Run the preprod frontend. Put a provider key in frontend/.env first.
+frontend:
+    just build
+    cd frontend && npm install --no-fund --no-audit --loglevel=error && npm run dev -- --host 0.0.0.0 --port 5173
+
 clean:
     just -f on-chain/Justfile clean
     just -f off-chain/Justfile clean

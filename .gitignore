@@ -10,6 +10,11 @@ node_modules/
 
 # Environment
 .env.local
+frontend/.env
+
+# Signing keys. Never commit these.
+*.skey
+deploy/keys/
 # The off-chain secrets file (MNEMONIC). The root .env is the shared
 # connection seam and is committed.
 off-chain/.env
@@ -23,3 +28,11 @@ off-chain/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# Local devnet noise and build output
+blueprint/plutus.json
+on-chain/plutus.json
+**/.yaci-devnet.log
+yaci-cli.history
+devnet/logs/
+logs/
